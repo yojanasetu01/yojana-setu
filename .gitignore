@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.production
+frontend/.env
+backend/.env
+ml-service/.env
+
+# Build outputs
+frontend/dist/
+build/
+*.log
+**/.gradle/
+**/local.properties
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Uploaded temp files
+backend/uploads/
+ml-service/tmp/

@@ -1,0 +1,14 @@
+{
+  "name": "yojana-setu-seed",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Verified 54 Government Schemes Seeder for Supabase PostgreSQL",
+  "scripts": {
+    "seed": "node seed.js",
+    "export-json": "node seed.js --export-only"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.46.1",
+    "dotenv": "^16.4.5"
+  }
+}
