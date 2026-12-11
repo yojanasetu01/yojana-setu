@@ -4,8 +4,9 @@ services:
     runtime: docker
     region: singapore
     plan: free
-    dockerfilePath: ./ml-service/Dockerfile
-    dockerContext: ./ml-service
+    rootDir: ml-service
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /health
 
   - type: web
