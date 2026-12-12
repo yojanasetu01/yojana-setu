@@ -19,6 +19,9 @@ build/
 *.log
 **/.gradle/
 **/local.properties
+frontend/android/app/release/
+*.jks
+*.keystore
 
 # OS & Editor
 .DS_Store

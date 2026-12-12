@@ -54,7 +54,12 @@
     "quickStatsLangs": "भाषा (मराठी / हिंदी / इंग्रजी)",
     "quickStatsEngine": "द्वि-स्तरीय नियम + ML इंजिन",
     "categoriesTitle": "प्रवर्गानुसार योजना शोधा",
-    "recentActivity": "जलद कल्याण सेवा"
+    "recentActivity": "जलद कल्याण सेवा",
+    "androidAppLabel": "अँड्रॉइड अॅप",
+    "androidAppTitle": "योजना सेतू मोबाईलवर वापरा",
+    "androidAppSubtitle": "शासकीय योजनांची माहिती मोबाईलवर पाहण्यासाठी signed Android APK डाउनलोड करा.",
+    "downloadApk": "APK डाउनलोड करा",
+    "androidAppNote": "फक्त Android साठी. iPhone किंवा iPad वर APK इन्स्टॉल करता येत नाही."
   },
   "schemes": {
     "title": "सर्व सत्यापित शासकीय योजना",

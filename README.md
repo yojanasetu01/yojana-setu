@@ -112,3 +112,9 @@ Render deploys from a Git repository, so push this project to GitHub first. Then
 5. Install `frontend/android/app/build/outputs/apk/debug/app-debug.apk` on the phone. This build calls the hosted HTTPS API, so the Mac and phone do not need to be on the same Wi-Fi.
 
 Render's free services can sleep when idle, so the first request after a while may take time. If either health check fails, check that service's Render logs and environment variables before rebuilding the APK.
+
+### Publish the signed APK from the home page
+1. Build a signed release APK in Android Studio. Keep the signing keystore and its passwords private and backed up; do not commit them.
+2. Copy the generated `app-release.apk` to `frontend/public/yojana-setu.apk`, replacing the previous download.
+3. Commit and push the home-page changes and `frontend/public/yojana-setu.apk` to GitHub. Render redeploys the static site from the updated branch.
+4. The home-page **Download APK** button downloads `https://<your-static-site>/yojana-setu.apk`. This APK is for Android devices only; iPhones cannot install APK files.

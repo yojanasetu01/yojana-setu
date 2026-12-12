@@ -54,7 +54,12 @@
     "quickStatsLangs": "Languages (MR / HI / EN)",
     "quickStatsEngine": "2-Stage Rule + ML Engine",
     "categoriesTitle": "Browse by Welfare Category",
-    "recentActivity": "Quick Welfare Shortcuts"
+    "recentActivity": "Quick Welfare Shortcuts",
+    "androidAppLabel": "ANDROID APP",
+    "androidAppTitle": "Take Yojana Setu with you",
+    "androidAppSubtitle": "Download the signed Android APK to access government scheme information on your phone.",
+    "downloadApk": "Download APK",
+    "androidAppNote": "For Android only. iPhones and iPads cannot install APK files."
   },
   "schemes": {
     "title": "All Verified Government Schemes",

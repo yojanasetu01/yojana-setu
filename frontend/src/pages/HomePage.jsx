@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, CheckCircle2, Sprout, GraduationCap, HeartHandshake,
-  Home as HomeIcon, Briefcase, Users, FileScan, Bot, GitCompare, ShieldCheck
+  Home as HomeIcon, Briefcase, Users, FileScan, Bot, GitCompare, ShieldCheck, Download
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
@@ -145,6 +145,34 @@ export default function HomePage() {
               Inspect Decision Tree vs Random Forest precision, recall, F1 & feature importance.
             </p>
           </Link>
+        </div>
+      </section>
+
+      <section className="rounded-3xl border border-brand-200 dark:border-brand-800 bg-gradient-to-br from-brand-50 to-white dark:from-slate-900 dark:to-slate-950 p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-300">
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {t('home.androidAppLabel')}
+            </span>
+            <h2 className="mt-2 text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              {t('home.androidAppTitle')}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              {t('home.androidAppSubtitle')}
+            </p>
+            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+              {t('home.androidAppNote')}
+            </p>
+          </div>
+          <a
+            href="/yojana-setu.apk"
+            download="yojana-setu.apk"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {t('home.downloadApk')}
+          </a>
         </div>
       </section>
     </div>

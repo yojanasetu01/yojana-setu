@@ -54,7 +54,12 @@
     "quickStatsLangs": "भाषाएं (मराठी / हिंदी / अंग्रेज़ी)",
     "quickStatsEngine": "द्वि-स्तरीय नियम + ML इंजन",
     "categoriesTitle": "श्रेणी के अनुसार योजनाएं खोजें",
-    "recentActivity": "त्वरित कल्याण सेवाएं"
+    "recentActivity": "त्वरित कल्याण सेवाएं",
+    "androidAppLabel": "एंड्रॉइड ऐप",
+    "androidAppTitle": "योजना सेतु अपने फोन पर इस्तेमाल करें",
+    "androidAppSubtitle": "सरकारी योजनाओं की जानकारी अपने फोन पर पाने के लिए signed Android APK डाउनलोड करें।",
+    "downloadApk": "APK डाउनलोड करें",
+    "androidAppNote": "केवल Android के लिए। iPhone या iPad पर APK इंस्टॉल नहीं किया जा सकता।"
   },
   "schemes": {
     "title": "सभी सत्यापित सरकारी योजनाएं",
