@@ -1,24 +1,30 @@
-# YOJANA SETU — Free-Tier Cloud Deployment Guide
+# YOJANA SETU — Render Deployment Guide
 
-Everything deploys on 100% Free Tiers with HTTPS enabled and zero paid API keys:
+Deploy the frontend, Node.js API, and Python ML service on Render, with Supabase for database, auth, and storage.
 
-1. **Database, Auth & Storage (Supabase Free Tier)**
-   - Run `001_initial_schema.sql` & `002_rls_and_storage.sql` in Supabase SQL Editor.
-   - Run `cd database/seed && npm run seed` locally once to populate all 54 schemes.
+## 1. Set up Supabase
 
-2. **Python ML/OCR/RAG Service (Render Web Service — Free Tier)**
-   - Root Directory: `ml-service`
-   - Build Command: `pip install -r requirements.txt && python3 -m app.ml.train_models`
-   - Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-   - Note: For Tesseract OCR on Linux Render, use a `Dockerfile` installing `tesseract-ocr tesseract-ocr-mar tesseract-ocr-hin`.
+1. Create a Supabase project using the account you want to own it.
+2. Run `database/migrations/001_initial_schema.sql` and `database/migrations/002_rls_and_storage.sql` in the Supabase SQL Editor.
+3. In Authentication settings, enable email confirmation and configure the site URL and redirect URLs after the frontend is live.
+4. Seed the 54 schemes once from your local machine. Put `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in `backend/.env`, then run:
+   ```bash
+   cd database/seed
+   npm install
+   npm run seed
+   ```
 
-3. **Node.js Express Backend (Render Web Service — Free Tier)**
-   - Root Directory: `backend`
-   - Build Command: `npm install`
-   - Start Command: `npm start`
-   - Environment Variables: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ML_SERVICE_URL`, `FRONTEND_URL`.
+## 2. Deploy all services from the Render Blueprint
 
-4. **React Frontend (Vercel — Free Tier)**
-   - Root Directory: `frontend`
-   - Build Command: `npm run build`, Output Directory: `dist`
-   - Environment Variables: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`.
+1. In Render, choose **New → Blueprint** and connect `yojanasetu01/yojana-setu` on the `main` branch.
+2. Render reads `render.yaml` and creates the ML service, API service, and static frontend.
+3. Enter these values when prompted:
+   - **API:** `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `FRONTEND_URL`
+   - **Frontend:** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`
+   - Keep `SUPABASE_SERVICE_ROLE_KEY` only in the API service and local seed environment. Never put it in a `VITE_` variable.
+4. For the URL variables, use the URLs Render assigns to the frontend and API. The frontend API URL must end in `/api`; for example, `https://yojana-setu-api.onrender.com/api`.
+5. After the first deploy, update `FRONTEND_URL` in the API service to the actual frontend URL and update `VITE_API_BASE_URL` in the frontend service to the actual API URL plus `/api`. Save and redeploy the affected services.
+6. Confirm the API health check at `https://<api-service>.onrender.com/api/health` and the ML health check at `https://<ml-service>.onrender.com/health`.
+7. In Supabase Authentication URL settings, set the live frontend URL and add it to the allowed redirect URLs.
+
+Render's free web services may sleep when idle, so the first request after a while can take longer. If a service fails, check its Render logs and environment variables before redeploying.

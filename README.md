@@ -99,22 +99,23 @@ Open `http://localhost:5173`.
 
 The debug APK needs the backend running on the Mac and reachable at that LAN IP. The Android cleartext setting is for local testing; use an HTTPS backend before distributing the app publicly.
 
-### Host the APK backend on Render (works across Wi-Fi networks)
-Render deploys from a Git repository, so push this project to GitHub first. Then:
-1. In Render, choose **New → Blueprint**, connect the repository, and deploy its `render.yaml`. This creates the ML service and API service in Singapore.
-2. When prompted, enter the Supabase Project URL, Anon Key, and Service Role Key for the API service. Keep the Service Role Key only in Render/backend environment variables.
-3. Wait until both services are live. Check `https://yojana-setu-api.onrender.com/api/health` and `https://yojana-setu-ml.onrender.com/health`. If Render assigned different service URLs, use the actual API URL in the next step.
-4. Set `VITE_API_BASE_URL` in `frontend/.env` to `https://<your-api-service>.onrender.com/api`, then build the APK:
+### Host the full app on Render
+Render deploys from a Git repository. In Render, choose **New → Blueprint**, connect this repository's `main` branch, and deploy `render.yaml`. It creates the ML service, API service, and static frontend.
+
+1. Enter the Supabase Project URL, Anon Key, and Service Role Key for the API service. Enter the Supabase URL and Anon Key again for the frontend. Keep the Service Role Key only in Render/backend environment variables.
+2. Set `FRONTEND_URL` on the API service to the assigned frontend URL. Set `VITE_API_BASE_URL` on the frontend to the assigned API URL ending in `/api`, then redeploy both services.
+3. Check `https://<your-api-service>.onrender.com/api/health` and `https://<your-ml-service>.onrender.com/health`.
+4. To build an Android APK that calls the hosted API, set `VITE_API_BASE_URL` in `frontend/.env` to the same API URL and run:
    ```bash
    cd frontend
    npm run android:build
    ```
 5. Install `frontend/android/app/build/outputs/apk/debug/app-debug.apk` on the phone. This build calls the hosted HTTPS API, so the Mac and phone do not need to be on the same Wi-Fi.
 
-Render's free services can sleep when idle, so the first request after a while may take time. If either health check fails, check that service's Render logs and environment variables before rebuilding the APK.
+Render's free web services can sleep when idle, so the first request after a while may take time. If a health check fails, check that service's Render logs and environment variables before rebuilding the APK.
 
 ### Publish the signed APK from the home page
 1. Build a signed release APK in Android Studio. Keep the signing keystore and its passwords private and backed up; do not commit them.
 2. Copy the generated `app-release.apk` to `frontend/public/yojana-setu.apk`, replacing the previous download.
-3. Commit and push the home-page changes and `frontend/public/yojana-setu.apk` to GitHub. Render redeploys the static site from the updated branch.
+3. Commit and push the home-page changes and `frontend/public/yojana-setu.apk` to GitHub. Render redeploys the static frontend from the updated branch.
 4. The home-page **Download APK** button downloads `https://<your-static-site>/yojana-setu.apk`. This APK is for Android devices only; iPhones cannot install APK files.
