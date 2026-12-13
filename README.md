@@ -115,7 +115,7 @@ Render deploys from a Git repository. In Render, choose **New → Blueprint**, c
 Render's free web services can sleep when idle, so the first request after a while may take time. If a health check fails, check that service's Render logs and environment variables before rebuilding the APK.
 
 ### Publish the signed APK from the home page
-1. Build a signed release APK in Android Studio. Keep the signing keystore and its passwords private and backed up; do not commit them.
-2. Copy the generated `app-release.apk` to `frontend/public/yojana-setu.apk`, replacing the previous download.
+1. Build a signed release APK from `frontend/android` with `./gradlew assembleRelease`. Configure the local signing key in the ignored `keystore.properties` file; keep the keystore and its credentials backed up and never commit them.
+2. Copy `frontend/android/app/build/outputs/apk/release/app-release.apk` to `frontend/public/yojana-setu.apk`, replacing the previous download. A newly created signing key means existing installations must be uninstalled before installing this APK.
 3. Commit and push the home-page changes and `frontend/public/yojana-setu.apk` to GitHub. Render redeploys the static frontend from the updated branch.
 4. The home-page **Download APK** button downloads `https://<your-static-site>/yojana-setu.apk`. This APK is for Android devices only; iPhones cannot install APK files.

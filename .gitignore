@@ -20,6 +20,7 @@ build/
 **/.gradle/
 **/local.properties
 frontend/android/app/release/
+frontend/android/keystore.properties
 *.jks
 *.keystore
 
