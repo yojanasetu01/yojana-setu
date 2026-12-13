@@ -48,6 +48,13 @@ services:
         sync: false
       - key: VITE_API_BASE_URL
         sync: false
+    headers:
+      - path: /yojana-setu.apk
+        name: Content-Type
+        value: application/vnd.android.package-archive
+      - path: /yojana-setu.apk
+        name: Content-Disposition
+        value: attachment; filename="yojana-setu.apk"
     routes:
       - type: rewrite
         source: /*
