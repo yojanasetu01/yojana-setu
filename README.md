@@ -100,9 +100,9 @@ Open `http://localhost:5173`.
 The debug APK needs the backend running on the Mac and reachable at that LAN IP. The Android cleartext setting is for local testing; use an HTTPS backend before distributing the app publicly.
 
 ### Host the full app on Render
-Render deploys from a Git repository. In Render, choose **New → Blueprint**, connect this repository's `main` branch, and deploy `render.yaml`. It creates the ML service, API service, and static frontend.
+Render deploys from a Git repository. In Render, choose **New → Blueprint**, connect this repository's `main` branch, and deploy `render.yaml`. It creates the ML service, API service, and static frontend at `https://yojanasetu.onrender.com`.
 
-1. Enter the Supabase Project URL, Anon Key, and Service Role Key for the API service. Enter the Supabase URL and Anon Key again for the frontend. Keep the Service Role Key only in Render/backend environment variables.
+1. If the frontend service already exists, sync the Blueprint change to rename it to `yojanasetu` and confirm its Render URL is `https://yojanasetu.onrender.com`. Enter the Supabase Project URL, Anon Key, and Service Role Key for the API service. Enter the Supabase URL and Anon Key again for the frontend. Keep the Service Role Key only in Render/backend environment variables.
 2. Set `FRONTEND_URL` on the API service to the assigned frontend URL. Set `VITE_API_BASE_URL` on the frontend to the assigned API URL ending in `/api`, then redeploy both services.
 3. Check `https://<your-api-service>.onrender.com/api/health` and `https://<your-ml-service>.onrender.com/health`.
 4. To build an Android APK that calls the hosted API, set `VITE_API_BASE_URL` in `frontend/.env` to the same API URL and run:
