@@ -14,7 +14,18 @@ export default function AdminDashboardPage() {
   const [newNameEn, setNewNameEn] = useState('');
   const [newCategory, setNewCategory] = useState('Education');
   const [newGov, setNewGov] = useState('Maharashtra');
-  const [newUrl, setNewUrl] = useState('https://mahadbt.maharashtra.gov.in/');
+  const [newDepartment, setNewDepartment] = useState('Government Department');
+  const [newTarget, setNewTarget] = useState('Eligible Citizens');
+  const [newUrl, setNewUrl] = useState('');
+  const [newPurpose, setNewPurpose] = useState('');
+  const [newDescription, setNewDescription] = useState('');
+  const [newEligibility, setNewEligibility] = useState('');
+  const [newBenefits, setNewBenefits] = useState('');
+  const [newProcedure, setNewProcedure] = useState('');
+  const [newMinAge, setNewMinAge] = useState('');
+  const [newMaxAge, setNewMaxAge] = useState('');
+  const [newIncomeLimit, setNewIncomeLimit] = useState('');
+  const [newRequiredDocs, setNewRequiredDocs] = useState('');
 
   const loadAdmin = async () => {
     try {
@@ -38,34 +49,63 @@ export default function AdminDashboardPage() {
   const handleCreateScheme = async (e) => {
     e.preventDefault();
     try {
+      const requiredDocuments = newRequiredDocs
+        .split('\n')
+        .map((doc) => doc.trim())
+        .filter(Boolean)
+        .map((docType) => ({
+          doc_type: docType,
+          is_mandatory: true,
+          description_en: docType,
+          description_mr: docType,
+          description_hi: docType
+        }));
+
       await apiRequest('/admin/schemes', {
         method: 'POST',
         body: {
           scheme: {
             scheme_code: newCode.trim(),
             gov_level: newGov,
-            department: 'Government Department',
+            department: newDepartment.trim(),
             category: newCategory,
-            target_beneficiaries: 'Eligible Citizens',
-            official_apply_url: newUrl,
-            official_source_url: newUrl,
+            target_beneficiaries: newTarget.trim(),
+            min_age: newMinAge === '' ? null : Number(newMinAge),
+            max_age: newMaxAge === '' ? null : Number(newMaxAge),
+            income_limit: newIncomeLimit === '' ? null : Number(newIncomeLimit),
+            official_apply_url: newUrl.trim(),
+            official_source_url: newUrl.trim(),
             last_verified_date: new Date().toISOString().slice(0, 10),
             status: 'Active'
           },
           translations: {
             en: {
               scheme_name: newNameEn,
-              purpose: 'Verified welfare scheme added by Admin.',
-              description: 'Details verified on official portal.',
-              target_beneficiary_text: 'Eligible citizens.',
-              benefits_summary: 'Verify exact amount on official portal.',
-              eligibility_summary: 'Check official guidelines.',
-              application_procedure: 'Apply online via official portal.'
+              purpose: newPurpose,
+              description: newDescription,
+              target_beneficiary_text: newTarget,
+              benefits_summary: newBenefits,
+              eligibility_summary: newEligibility,
+              application_procedure: newProcedure
             }
-          }
+          },
+          documents: requiredDocuments
         }
       });
-      setNewCode(''); setNewNameEn('');
+      setNewCode('');
+      setNewNameEn('');
+      setNewDepartment('Government Department');
+      setNewTarget('Eligible Citizens');
+      setNewUrl('');
+      setNewPurpose('');
+      setNewDescription('');
+      setNewEligibility('');
+      setNewBenefits('');
+      setNewProcedure('');
+      setNewMinAge('');
+      setNewMaxAge('');
+      setNewIncomeLimit('');
+      setNewRequiredDocs('');
       addToast('Scheme created & logged to audit history.', 'success');
       loadAdmin();
     } catch (err) {
@@ -151,27 +191,76 @@ export default function AdminDashboardPage() {
 
       {tab === 'schemes' && (
         <div className="space-y-6">
-          <form onSubmit={handleCreateScheme} className="bg-white dark:bg-slate-900 rounded-2xl border p-5 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+          <form onSubmit={handleCreateScheme} className="bg-white dark:bg-slate-900 rounded-2xl border p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1">Scheme Code</label>
               <input required value={newCode} onChange={(e) => setNewCode(e.target.value)} placeholder="MH-EDU-099" className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
             </div>
-            <div className="sm:col-span-2">
+            <div>
               <label className="block text-xs font-semibold mb-1">Scheme Name (EN)</label>
               <input required value={newNameEn} onChange={(e) => setNewNameEn(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1">Level / Category</label>
-              <div className="flex gap-1">
-                <select value={newGov} onChange={(e) => setNewGov(e.target.value)} className="px-2 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800">
-                  <option value="Maharashtra">MH</option>
-                  <option value="Central">Central</option>
-                </select>
-                <input value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="w-full px-2 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
-              </div>
+              <label className="block text-xs font-semibold mb-1">Government Level</label>
+              <select value={newGov} onChange={(e) => setNewGov(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800">
+                <option value="Maharashtra">Maharashtra</option>
+                <option value="Central">Central</option>
+              </select>
             </div>
-            <button type="submit" className="py-2 px-4 rounded-xl bg-indigo-600 text-white text-xs font-semibold inline-flex items-center justify-center gap-1">
-              <Plus className="w-4 h-4" /> Add Scheme
+            <div>
+              <label className="block text-xs font-semibold mb-1">Category</label>
+              <input required value={newCategory} onChange={(e) => setNewCategory(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Department</label>
+              <input required value={newDepartment} onChange={(e) => setNewDepartment(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Target Beneficiaries</label>
+              <input required value={newTarget} onChange={(e) => setNewTarget(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Official Apply Portal URL</label>
+              <input required type="url" value={newUrl} onChange={(e) => setNewUrl(e.target.value)} placeholder="https://..." className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Purpose</label>
+              <textarea required rows="2" value={newPurpose} onChange={(e) => setNewPurpose(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Description</label>
+              <textarea required rows="3" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Complete Eligibility Criteria</label>
+              <textarea required rows="4" value={newEligibility} onChange={(e) => setNewEligibility(e.target.value)} placeholder="Example: Certified >=40% disability (UDID), monthly family income <= Rs. 30,000." className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Minimum Age</label>
+              <input type="number" min="0" value={newMinAge} onChange={(e) => setNewMinAge(e.target.value)} placeholder="0" className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Maximum Age</label>
+              <input type="number" min="0" value={newMaxAge} onChange={(e) => setNewMaxAge(e.target.value)} placeholder="No maximum" className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Annual Income Limit (Rs.)</label>
+              <input type="number" min="0" value={newIncomeLimit} onChange={(e) => setNewIncomeLimit(e.target.value)} placeholder="360000" className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Main Benefits</label>
+              <textarea required rows="3" value={newBenefits} onChange={(e) => setNewBenefits(e.target.value)} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Required Documents (one per line)</label>
+              <textarea required rows="4" value={newRequiredDocs} onChange={(e) => setNewRequiredDocs(e.target.value)} placeholder={'UDID Card\nIncome Certificate\nAadhaar Card'} className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-semibold mb-1">Application Procedure</label>
+              <textarea required rows="4" value={newProcedure} onChange={(e) => setNewProcedure(e.target.value)} placeholder="Describe application steps..." className="w-full px-3 py-2 rounded-xl border text-xs bg-white dark:bg-slate-800" />
+            </div>
+            <button type="submit" className="sm:col-span-2 py-2.5 px-4 rounded-xl bg-indigo-600 text-white text-xs font-semibold inline-flex items-center justify-center gap-1">
+              <Plus className="w-4 h-4" /> Add Complete Scheme
             </button>
           </form>
 

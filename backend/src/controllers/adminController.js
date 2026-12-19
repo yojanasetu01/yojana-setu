@@ -59,7 +59,13 @@ export async function adminCreateScheme(req, res) {
       language: lang,
       ...val
     }));
-    if (transRows.length > 0) await req.supabase.from('scheme_translations').insert(transRows);
+    if (transRows.length > 0) {
+      const { error: translationError } = await req.supabase.from('scheme_translations').insert(transRows);
+      if (translationError) {
+        await req.supabase.from('schemes').delete().eq('id', created.id);
+        return res.status(400).json({ error: `Failed to save scheme details: ${translationError.message}` });
+      }
+    }
     if (rules.length > 0) {
       await req.supabase.from('scheme_eligibility_rules').insert(rules.map((r) => ({ scheme_id: created.id, ...r })));
     }
@@ -67,9 +73,13 @@ export async function adminCreateScheme(req, res) {
       await req.supabase.from('scheme_benefits').insert(benefits.map((b) => ({ scheme_id: created.id, ...b })));
     }
     if (documents.length > 0) {
-      await req.supabase
+      const { error: documentError } = await req.supabase
         .from('scheme_required_documents')
         .insert(documents.map((d) => ({ scheme_id: created.id, ...d })));
+      if (documentError) {
+        await req.supabase.from('schemes').delete().eq('id', created.id);
+        return res.status(400).json({ error: `Failed to save required documents: ${documentError.message}` });
+      }
     }
 
     await req.supabase.from('scheme_verification_history').insert({
