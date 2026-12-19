@@ -67,6 +67,7 @@ router.get('/admin/analytics', requireAuth, requireAdmin, adminCtrl.getAdminAnal
 router.get('/admin/schemes', requireAuth, requireAdmin, adminCtrl.adminListSchemes);
 router.post('/admin/schemes', requireAuth, requireAdmin, adminCtrl.adminCreateScheme);
 router.put('/admin/schemes/:id', requireAuth, requireAdmin, adminCtrl.adminUpdateScheme);
+router.delete('/admin/schemes/:id', requireAuth, requireAdmin, adminCtrl.adminDeleteScheme);
 router.get('/admin/audit', requireAuth, requireAdmin, adminCtrl.adminGetAuditAndHistory);
 router.put('/admin/reports/:id', requireAuth, requireAdmin, adminCtrl.adminResolveFeedback);
 

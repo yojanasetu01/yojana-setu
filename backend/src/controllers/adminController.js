@@ -154,6 +154,42 @@ export async function adminUpdateScheme(req, res) {
   }
 }
 
+export async function adminDeleteScheme(req, res) {
+  try {
+    const { id } = req.params;
+    const { data: scheme, error: findError } = await req.supabase
+      .from('schemes')
+      .select('id, scheme_code')
+      .eq('id', id)
+      .single();
+
+    if (findError || !scheme) {
+      return res.status(404).json({ error: 'Scheme not found.' });
+    }
+
+    const { error: deleteError } = await req.supabase
+      .from('schemes')
+      .delete()
+      .eq('id', id);
+
+    if (deleteError) {
+      return res.status(400).json({ error: deleteError.message });
+    }
+
+    await req.supabase.from('admin_audit_logs').insert({
+      admin_id: req.user.id,
+      action: 'DELETE_SCHEME',
+      target_table: 'schemes',
+      target_id: id,
+      details: { scheme_code: scheme.scheme_code }
+    });
+
+    return res.json({ deleted: true, scheme_code: scheme.scheme_code });
+  } catch (err) {
+    return res.status(500).json({ error: err.message });
+  }
+}
+
 export async function adminGetAuditAndHistory(req, res) {
   try {
     const [auditRes, histRes, reportsRes, usersRes] = await Promise.all([

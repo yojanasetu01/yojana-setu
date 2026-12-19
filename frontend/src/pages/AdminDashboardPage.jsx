@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, Plus, CheckCircle2, AlertTriangle, Users, Layers } from 'lucide-react';
+import { ShieldCheck, Plus, CheckCircle2, AlertTriangle, Users, Layers, Trash2 } from 'lucide-react';
 import { apiRequest } from '../services/api';
 import { useToast } from '../context/ToastContext';
 
@@ -127,6 +127,21 @@ export default function AdminDashboardPage() {
     }
   };
 
+  const deleteScheme = async (scheme) => {
+    const confirmed = window.confirm(
+      `Delete "${scheme.localized?.scheme_name || scheme.scheme_code}" permanently?\nThis action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    try {
+      await apiRequest(`/admin/schemes/${scheme.id}`, { method: 'DELETE' });
+      addToast('Scheme deleted successfully.', 'success');
+      loadAdmin();
+    } catch (err) {
+      addToast(err.message, 'error');
+    }
+  };
+
   const resolveReport = async (id) => {
     try {
       await apiRequest(`/admin/reports/${id}`, {
@@ -172,7 +187,8 @@ export default function AdminDashboardPage() {
           { k: 'schemes', label: 'Manage Schemes', icon: Layers },
           { k: 'reports', label: 'Flagged Reports', icon: AlertTriangle },
           { k: 'audit', label: 'Update & Audit Logs', icon: CheckCircle2 },
-          { k: 'users', label: 'Users', icon: Users }
+          { k: 'users', label: 'Users', icon: Users },
+          { k: 'delete-schemes', label: 'Delete Schemes', icon: Trash2 }
         ].map((tItem) => {
           const Icon = tItem.icon;
           return (
@@ -348,6 +364,46 @@ export default function AdminDashboardPage() {
                   <td className="p-3">{u.role}</td>
                   <td className="p-3">{u.district || '—'}</td>
                   <td className="p-3">{u.deletion_requested ? 'YES' : 'No'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'delete-schemes' && (
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border overflow-x-auto">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-800">
+            <h2 className="font-bold text-sm">Delete Schemes</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              Permanently delete a scheme and its related details. This action cannot be undone.
+            </p>
+          </div>
+          <table className="w-full text-xs text-left">
+            <thead className="bg-slate-50 dark:bg-slate-800">
+              <tr>
+                <th className="p-3">Code</th>
+                <th className="p-3">Name</th>
+                <th className="p-3">Level</th>
+                <th className="p-3">Status</th>
+                <th className="p-3">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {schemes.map((scheme) => (
+                <tr key={scheme.id}>
+                  <td className="p-3 font-mono">{scheme.scheme_code}</td>
+                  <td className="p-3 font-semibold">{scheme.localized?.scheme_name}</td>
+                  <td className="p-3">{scheme.gov_level}</td>
+                  <td className="p-3">{scheme.status}</td>
+                  <td className="p-3">
+                    <button
+                      onClick={() => deleteScheme(scheme)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" /> Delete
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
