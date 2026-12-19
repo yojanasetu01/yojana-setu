@@ -35,7 +35,7 @@ export default function MainLayout({ children }) {
       <footer className="hidden lg:block border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-6 text-xs text-slate-500 dark:text-slate-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
           <span>
-            <strong>YOJANA SETU</strong> — AI Government Welfare Assistant (Diploma AIML Mega Project)
+            <strong>YOJANA SETU</strong> — AI Government Welfare Assistant
           </span>
           <span>{t('disclaimer')}</span>
         </div>

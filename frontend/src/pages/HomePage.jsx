@@ -136,13 +136,13 @@ export default function HomePage() {
           </Link>
 
           <Link
-            to="/ml-insights"
+            to="/assistant"
             className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 hover:shadow-md transition space-y-2"
           >
-            <CheckCircle2 className="w-7 h-7 text-amber-600" />
-            <h3 className="font-bold">{t('eligibility.mlInsightsLink')}</h3>
+            <Bot className="w-7 h-7 text-amber-600" />
+            <h3 className="font-bold">{t('nav.assistant')}</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Inspect Decision Tree vs Random Forest precision, recall, F1 & feature importance.
+              Ask questions about government welfare schemes and get AI-powered guidance.
             </p>
           </Link>
         </div>
