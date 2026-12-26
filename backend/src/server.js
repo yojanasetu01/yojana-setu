@@ -14,6 +14,9 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
 const allowedOrigins = [
   ...new Set([
     process.env.FRONTEND_URL,
@@ -32,7 +35,6 @@ app.use(
   })
 );
 app.use(express.json({ limit: '2mb' }));
-app.use(generalLimiter);
 
 app.get('/api/health', (req, res) => {
   res.json({
@@ -43,6 +45,7 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.use(generalLimiter);
 app.use('/api', apiRoutes);
 
 // Global error handler (never leaks secrets or stack traces in production)
