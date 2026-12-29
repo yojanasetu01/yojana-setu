@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "predev": "node scripts/generate-firebase-sw.mjs",
+    "prebuild": "node scripts/generate-firebase-sw.mjs",
     "build": "vite build",
     "android:build": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
     "preview": "vite preview"
@@ -11,7 +13,9 @@
   "dependencies": {
     "@capacitor/android": "^9.1.1",
     "@capacitor/core": "^9.1.1",
+    "@capacitor/push-notifications": "^9.0.3",
     "@supabase/supabase-js": "^2.46.1",
+    "firebase": "^13.5.1",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",

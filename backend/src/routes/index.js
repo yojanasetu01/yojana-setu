@@ -9,6 +9,7 @@ import * as docsCtrl from '../controllers/documentsController.js';
 import * as chatCtrl from '../controllers/chatbotController.js';
 import * as profileCtrl from '../controllers/profileController.js';
 import * as adminCtrl from '../controllers/adminController.js';
+import * as notificationsCtrl from '../controllers/notificationsController.js';
 
 const router = Router();
 
@@ -61,6 +62,11 @@ router.get('/profile/export', requireAuth, sensitiveLimiter, profileCtrl.exportP
 router.post('/profile/delete-request', requireAuth, sensitiveLimiter, profileCtrl.requestAccountDeletion);
 router.get('/saved-schemes', requireAuth, profileCtrl.listSavedSchemes);
 router.post('/saved-schemes/toggle', requireAuth, profileCtrl.toggleSavedScheme);
+
+// Push notifications
+router.post('/notifications/devices', requireAuth, notificationsCtrl.registerPushDevice);
+router.delete('/notifications/devices', requireAuth, notificationsCtrl.removePushDevice);
+router.post('/notifications/test', requireAuth, notificationsCtrl.sendTestNotification);
 
 // Admin Dashboard (Server-side role verified)
 router.get('/admin/analytics', requireAuth, requireAdmin, adminCtrl.getAdminAnalytics);

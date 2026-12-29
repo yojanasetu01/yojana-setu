@@ -1,12 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { User, Camera, Trash2, Download, ShieldAlert, Bookmark, History } from 'lucide-react';
+import { User, Camera, Trash2, Download, ShieldAlert, Bookmark, History, Bell } from 'lucide-react';
 import { apiRequest } from '../services/api';
 import { supabase } from '../services/supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
+import {
+  disablePushNotifications,
+  enablePushNotifications,
+  getPushNotificationStatus,
+  sendTestPushNotification
+} from '../services/pushNotifications';
 
 export default function ProfilePage() {
   const { user, profile, refreshProfile } = useAuth();
@@ -21,6 +27,8 @@ export default function ProfilePage() {
   const [savedSchemes, setSavedSchemes] = useState([]);
   const [eligHistory, setEligHistory] = useState([]);
   const [saving, setSaving] = useState(false);
+  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const [notificationsBusy, setNotificationsBusy] = useState(false);
 
   useEffect(() => {
     const tParam = searchParams.get('tab');
@@ -29,6 +37,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (profile) setForm(profile);
+    getPushNotificationStatus().then(setNotificationsEnabled);
     apiRequest('/profile')
       .then((d) => setConsents(d.consents || []))
       .catch(() => {});
@@ -39,6 +48,34 @@ export default function ProfilePage() {
       .then((d) => setEligHistory(d.history || []))
       .catch(() => {});
   }, [profile]);
+
+  const handleNotificationToggle = async () => {
+    setNotificationsBusy(true);
+    try {
+      if (notificationsEnabled) {
+        await disablePushNotifications();
+        setNotificationsEnabled(false);
+        addToast('Notifications disabled.', 'info');
+      } else {
+        await enablePushNotifications();
+        setNotificationsEnabled(true);
+        addToast('Notifications enabled.', 'success');
+      }
+    } catch (err) {
+      addToast(err.message, 'error');
+    } finally {
+      setNotificationsBusy(false);
+    }
+  };
+
+  const handleTestNotification = async () => {
+    try {
+      const result = await sendTestPushNotification();
+      addToast(`Test notification sent to ${result.sent} device(s).`, 'success');
+    } catch (err) {
+      addToast(err.message, 'error');
+    }
+  };
 
   const handleSaveProfile = async (e) => {
     e.preventDefault();
@@ -274,6 +311,37 @@ export default function ProfilePage() {
 
       {activeTab === 'settings' && (
         <div className="space-y-6">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+            <div className="flex items-start gap-3">
+              <Bell className="w-5 h-5 text-brand-600 mt-0.5" />
+              <div>
+                <h2 className="text-lg font-bold">Push Notifications</h2>
+                <p className="text-sm text-slate-500 mt-1">
+                  Receive Yojana Setu updates even when the app or website is closed.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={handleNotificationToggle}
+                disabled={notificationsBusy}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold ${
+                  notificationsEnabled
+                    ? 'border border-red-200 text-red-600'
+                    : 'bg-brand-600 text-white'
+                }`}
+              >
+                {notificationsBusy ? 'Please wait...' : notificationsEnabled ? 'Disable Notifications' : 'Allow Notifications'}
+              </button>
+              {notificationsEnabled && (
+                <button type="button" onClick={handleTestNotification} className="px-4 py-2 rounded-xl border border-brand-600 text-brand-600 text-xs font-semibold">
+                  Send Test Notification
+                </button>
+              )}
+            </div>
+          </div>
+
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 space-y-4">
             <h2 className="text-lg font-bold">{t('profile.appearance')}</h2>
             <div className="flex flex-wrap gap-4">
