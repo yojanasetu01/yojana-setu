@@ -23,6 +23,7 @@ frontend/android/app/release/
 frontend/android/keystore.properties
 *.jks
 *.keystore
+frontend/android/app/google-services.json
 
 # OS & Editor
 .DS_Store

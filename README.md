@@ -17,6 +17,7 @@ Real-World, Free & Open-Source Multilingual Government Scheme Discovery, Eligibi
 5. **Multilingual RAG Chatbot**: 100% free & offline-capable TF-IDF + NLP retrieval across Marathi, Hindi, and English backed strictly by the verified scheme database.
 6. **Supabase Authentication & Privacy**: Email OTP signup verification, JWT session protection, Row Level Security (RLS), private document storage, consent management, data export, and deletion requests.
 7. **Admin Verification Console**: Role-protected dashboard for managing schemes, update history, audit logs, and flagged reports.
+8. **Opt-in Push Notifications**: Free Firebase Cloud Messaging integration for website and Android app notifications, including profile controls and a test notification.
 
 ---
 
@@ -39,6 +40,7 @@ yojana-setu/
 2. Open **SQL Editor** in your Supabase Dashboard and execute:
    - `database/migrations/001_initial_schema.sql`
    - `database/migrations/002_rls_and_storage.sql`
+   - `database/migrations/003_push_notifications.sql`
 3. In **Authentication → Providers → Email**, ensure **Confirm email** is enabled (and configure the OTP email template to show `{{ .Token }}` for 6-digit OTP verification).
 4. Put the Project URL and Anon Key in `frontend/.env`; put the Project URL, Anon Key, and Service Role Key in `backend/.env` (see `.env.example`). Never put the Service Role Key in the frontend.
 5. Seed the 54 verified schemes:
@@ -74,6 +76,16 @@ npm install
 npm run dev
 ```
 Open `http://localhost:5173`.
+
+### 5. Free Push Notifications (Website + Android)
+The notification implementation uses Firebase Cloud Messaging (FCM).
+Create/register the Firebase web and Android apps, configure the web VAPID key,
+add the Firebase environment variables, and apply
+`database/migrations/003_push_notifications.sql`. Detailed instructions,
+including Android `google-services.json` and backend service-account setup,
+are in [docs/PUSH_NOTIFICATIONS_SETUP.md](docs/PUSH_NOTIFICATIONS_SETUP.md).
+After login, users can enable or disable notifications from
+**Profile → Settings**.
 
 ### Open the project on a phone (same Wi-Fi)
 1. Find your Mac's local IP:
