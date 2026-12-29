@@ -101,5 +101,10 @@ selected browser or installed app.
 - Firebase Admin credentials: configured locally.
 - Supabase `push_devices` migration: applied in the Supabase database
   (`push_devices` table and 4 RLS policies verified).
-- Closed-app end-to-end testing: pending backend/frontend redeployment,
-  deployment environment variables and installation of the rebuilt APK.
+- Render backend: `FIREBASE_SERVICE_ACCOUNT_JSON` configured and a
+  Firebase-enabled backend deploy triggered.
+- Render static website: all `VITE_FIREBASE_*` values configured and a
+  Firebase-enabled website deploy triggered.
+- Hosted backend/website: availability verified.
+- Closed-app end-to-end testing: pending installation of the rebuilt APK
+  and a signed-in test notification from Profile > Settings.
