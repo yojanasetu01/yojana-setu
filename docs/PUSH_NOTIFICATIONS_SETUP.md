@@ -99,7 +99,7 @@ selected browser or installed app.
 - Firebase web project/app + VAPID: configured.
 - Android Firebase app + `google-services.json`: configured locally.
 - Firebase Admin credentials: configured locally.
-- Supabase `push_devices` migration: prepared, pending execution in the
-  Supabase dashboard.
+- Supabase `push_devices` migration: applied in the Supabase database
+  (`push_devices` table and 4 RLS policies verified).
 - Closed-app end-to-end testing: pending backend/frontend redeployment,
-  migration execution and installation of the rebuilt APK.
+  deployment environment variables and installation of the rebuilt APK.
